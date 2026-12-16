@@ -407,6 +407,7 @@
             var clicked = false;
             var subavatar = null;
             var viewed = false;
+            var subscribed = false;
             
             function trunc(str) {
                 if (str.length > 30) {
@@ -643,6 +644,16 @@
                 }
             }
             
+            function subscribe() {
+                if (!subscribed) {
+                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBED";
+                    subscribed = true;
+                } else {
+                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBE";
+                    subscribed = false;
+                }
+            }
+            
             function next() {
                 seed = Math.floor(Math.random() * usernames.length);
                 random = Math.floor(Math.random() * colors.length);
@@ -654,6 +665,8 @@
                 updateSubAvatar();
                 username();
                 $(".heart").css("color", "#3a3f5c");
+                subscribed = false;
+                subscribe();
             }
             
             function change() {
@@ -709,17 +722,6 @@
                 viewed = false;
                 updateDetails();
                 updateAvatar();
-            }
-            
-            var subscribed = false;
-            function subscribe() {
-                if (!subscribed) {
-                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBED";
-                    subscribed = true;
-                } else {
-                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBE";
-                    subscribed = false;
-                }
             }
             
             updd();
