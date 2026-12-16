@@ -237,6 +237,14 @@
                 display: flex;
                 justify-content: space-between;
             }
+
+            .re {
+                color: white;
+                background: linear-gradient(red, #e8566f);
+                border-radius: 1rem;
+                width: 102px;
+                height: 46px;
+            }
         </style>
     </head>
     <body>
@@ -271,7 +279,8 @@
         <div id="tabs">
             <div class="container">
                 <span class="av">e</span>&nbsp;
-                <span id="handle"></span>
+                <span id="handle"></span>&nbsp;
+                <button class="re" onclick="subscribe()">SUBSCRIBE</button>
             </div>
             <p id="title"></p>
             <button class="viewsrcbtn" onclick="vis()">View Source</button>
@@ -695,6 +704,17 @@
                 viewed = false;
                 updateDetails();
                 updateAvatar();
+            }
+            
+            var subscribed = false;
+            function subscribe() {
+                if (!subscribed) {
+                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBED";
+                    subscribed = true;
+                } else {
+                    document.getElementsByClassName("re")[0].textContent = "SUBSCRIBE";
+                    subscribed = false;
+                }
             }
             
             updd();
