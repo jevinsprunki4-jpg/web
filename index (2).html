@@ -376,19 +376,21 @@
                 "<i>hello</i>", "sudo chmod -R 000 /", "arkey funk",
                 "FA", "This title is 100 characters long",
                 "STOP DISLIKE STOP DISLIKE STOP DISLIKE",
-                "@somevietguy goes bye bye", "@AndAnd5005 ~= |&"
+                "@somevietguy goes bye bye", "@AndAnd5005 ~= |&",
+                "OH NO MY SNOWMAN MELTED", "eeeeeeeeee",
+                "nooooooooo", "MY ANGRY REACTION"
             ];
             var numLikes = [
                 85, 1426, 1003, 508, 513, 90, 3, 5,
                 96, 3815, 14, 1235, 700, 433, 2, 4503,
                 343, 1, 8903, 103278, 417, 56609, 0, 0, 84300, 43, 30, 12,
-                99378, 15660, 82894, 0, 8, 8
+                99378, 15660, 82894, 0, 8, 8, 7800, 6, 9, 3
             ];
             var numViews = [
                 3555, 108283, 570258, 60799, 41777, 4500, 130, 580,
                 3234, 898033, 9836, 616006, 1932, 233184, 100, 8007065, 41100, 98,
                 1217870, 89303160, 41880, 133157, 43, 10, 4191685, 3467, 1999, 798,
-                820014, 1003279, 992797, 60, 1026, 919
+                820014, 1003279, 992797, 60, 1026, 919, 310691, 304, 900, 404
             ];
             var desc = [
                 "", "", "", "free to use", "free to use", "i edited ts with my feet",
@@ -399,7 +401,8 @@
                 "", "First Developer Salary Be Like: Feeling Like a God! 💀 #Shorts<br><br>Getting your first developer salary and feeling like a god... until reality hits and a $19,098 gaming monitor ruins your bank account! 💀 Watch what happens next. 👇",
                 "<i>hello</i>", "orank this with your friends", "WHAT IS ARKEY?????????????",
                 "", "This description is 5000 characters long", "", "RIP BOZO YOU NEVER BE MISSED 😂😂",
-                "pipe both"
+                "pipe both", "", "my friend @BLYAT_SUKA just died :(",
+                ""
             ]
             
             // static variables
@@ -607,6 +610,49 @@
                     }, {once: true});
                 }
             }
+
+            // new sounds
+            const snowman = new Audio("https://www.myinstants.com/media/sounds/oh-no-my-snowman-melted.mp3");
+            async function OHNO() {
+                try {
+                    await snowman.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            snowman.play().catch(() => {});
+                        }, {once: true}
+                    );
+                }
+            }
+
+            const nooo = new Audio("https://www.myinstants.com/media/sounds/caseoh-nooooo.mp3");
+            async function noooo() {
+                try {
+                    await nooo.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            nooo.play().catch(() => {});
+                        }, {once: true}
+                    );
+                }
+            }
+
+            const hs = new Audio("https://www.myinstants.com/media/sounds/howie-scream-2.mp3");
+            async function how() {
+                try {
+                    await hs.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            hs.play().catch(() => {});
+                        }, {once: true}
+                    );
+                }
+            }
             
             function updateDetails() {
                 Titles().textContent = trunc(t[see]);
@@ -638,6 +684,15 @@
                 if (t[see] == "average yt shorts be like:" || t[see] == "AHHHHHHHHH ITS COMING OUT" || t[see] == "Average GD Youtube shorts:" ||
                     t[see] == "sigma boy challenge") {
                     AHHHHHHHHH();
+                }
+                if (t[see] == "OH NO MY SNOWMAN MELTED") {
+                    OHNO();
+                }
+                if (t[see] == "nooooooooo") {
+                    nooo();
+                }
+                if (t[see] == "MY ANGRY REACTION") {
+                    how();
                 }
             }
             
