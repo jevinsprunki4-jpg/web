@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevinkTube</title>
+        <meta charset="UTF-8" />
+        <meta name="description" content="watch videos together" />
+        <meta name="author" content="devink" />
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+            @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+            * {
+                font-family: "Plus Jakarta Sans", Sans-Serif;
+            }
+            body {
+                background: #000c26;
+            }
+            
+            .like {
+                position: relative;
+                display: grid;
+                place-items: center;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                background: #16182a;
+                cursor: pointer;
+            }
+            
+            .like input {
+                display: none;
+            }
+            
+            .heart {
+                font: 45px / 1 system-ui;
+                color: #3a3f5c;
+                transition: color 0.3s;
+            }
+            
+            .like:hover .heart {
+                color: #5a6080;
+            }
+            
+            .like::after {
+                content: "";
+                position: absolute;
+                inset: 20px;
+                border-radius: 50%;
+                border: 6px solid #ff3b6b;
+                opacity: 0;
+            }
+            
+            .like:has(:checked) .heart {
+                color: #ff3b6b;
+                animation: pop 0.5s ease;
+            }
+            
+            .like:has(:checked)::after {
+                animation: ring 0.3s ease-in-out;
+            }
+            
+            @keyframes pop {
+                40% {
+                    transform: scale(1.45);
+                }
+            }
+            
+            @keyframes ring {
+                from {
+                    opacity: 1;
+                    transform: scale(0.6);
+                }
+                to {
+                    opacity: 0;
+                    transform: scale(1.6);
+                }
+            }
+            
+            #handle {
+                color: white;
+            }
+            
+            .av {
+                background: white;
+                border-radius: 50%;
+                border: 2px solid black;
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
+                color: white;
+            }
+            
+            .container {
+                display: flex;
+            }
+            
+            .container #handle {
+                display: grid;
+                place-content: center;
+            }
+            
+            h3 {
+                font-family: "DM Sans", Sans-Serif;
+            }
+            
+            #title {
+                color: white;
+                font-size: 10px;
+            }
+            
+            #display {
+                color: white;
+                display: grid;
+                place-content: center;
+            }
+            
+            #tabs {
+                background: #252266;
+                padding: 6px 15px;
+                display: grid;
+                place-content: center left;
+            }
+            
+            .interact {
+                display: grid;
+                place-content: center right;
+            }
+            
+            .red {
+                color: white;
+                background: linear-gradient(red, #e8566f);
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+                transition: 0.5s;
+            }
+            
+            .red:active {
+                transform: scale(1.2);
+            }
+            
+            .green {
+                color: white;
+                background: linear-gradient(green, #00ff00);
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+                transition: 0.5s;
+            }
+            
+            .green:active {
+                transform: scale(1.2);
+            }
+            
+            .swipe {
+                display: flex;
+                justify-content: space-between;
+            }
+            
+            .viewsource {
+                background: #252266;
+                padding: 6px 15px;
+                color: white;
+                display: grid;
+                place-content: center left;
+                visibility: hidden;
+            }
+            
+            .ava {
+                background: white;
+                border-radius: 50%;
+                border: 2px solid black;
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
+                color: white;
+            }
+            
+            .stat {
+                background: indigo;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 8px 5px;
+                width: 100%;
+            }
+            
+            .slot {
+                text-align: center;
+                background: purple;
+                border-radius: 12px;
+                width: 125px;
+            }
+            
+            .viewsource .stat {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 300px;
+                margin: 20px auto;
+            }
+            
+            .desc {
+                background: indigo;
+                display: grid;
+                place-content: center left;
+                padding: 8px 5px;
+                width: 300px
+            }
+            
+            .viewsrcbtn {
+                background: linear-gradient(turquoise, violet);
+                border: none;
+                border-radius: 1rem;
+            }
+            
+            #tabs .viewsrcbtn {
+                width: 100px;
+            }
+            
+            .viewsrcbtn:active {
+                opacity: 0.5;
+            }
+            
+            .cancel {
+                background: red;
+                border: 2px solid #e8566f;
+                border-radius: 1rem;
+            }
+            
+            .cancel:active {
+                opacity: 0.6;
+            }
+            
+            .menu {
+                display: flex;
+                justify-content: space-between;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="swipe">
+            <div class="red" onclick="next()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none"
+                    stroke="CurrentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-arrow-right"
+                >
+                    <path d="M10 24h28" />
+                    <path d="m21 10 -14 14 14 14" />
+                </svg>
+            </div>
+            <div class="green" onclick="next()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none"
+                    stroke="CurrentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-arrow-right"
+                >
+                    <path d="M10 24h28" />
+                    <path d="m24 10 14 14-14 14" />
+                </svg>
+            </div>
+        </div>
+        &nbsp;
+        <div class="interact">
+            <label class="like">
+                <input type="checkbox" onclick="change()">
+                <span class="heart">&#x2665;</span>
+            </label>
+        </div>
+        &nbsp;
+        <div id="tabs">
+            <div class="container">
+                <span class="av">e</span>&nbsp;
+                <span id="handle"></span>
+            </div>
+            <p id="title"></p>
+            <button class="viewsrcbtn" onclick="vis()">View Source</button>
+        </div>
+        &nbsp;
+        <div class="viewsource">
+            <div class="menu">
+                <p id="src">Source</p>
+                <button class="cancel" onclick="del()">[X]</button>
+            </div>
+            <h3 id="part"></h3>
+            <div class="container">
+                <span class="ava"></span>&nbsp;
+                <span id="display"></span>
+            </div>
+            &nbsp;
+            <div class="stat">
+                <div class="slot">
+                    <h3 id="likes"></h3>
+                    <p>Likes</p>
+                </div>
+                &nbsp;&nbsp;&nbsp;
+                <div class="slot">
+                    <h3 id="views"></h3>
+                    <p>Views</p>
+                </div>
+            </div>
+            <div class="desc"></div>
+        </div>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script>
+            const usernames = [
+                "JQKAndrei", "XANII", "saRy", "ASCIIKid154",
+                "__init__", "EofWasTaken", "CommaGuy",
+                "-webkit-", "Ersciepog", "divclassCONTAINERdiv",
+                "Webdriver", "EEEEEEEEE", "Spu7nix", "ComedyJokes",
+                "mafaka", "MustafaK", "BLYAT_SUKA", "casey099",
+                "showmefeetpictures", "AndAnd5005", "somevietguy",
+                "__import__", "TeaTimeTom", "BANJQKANDREI000",
+                "Slovakrants", "ContrastIsHue", "Aspectikinis",
+                "GoldyLocks", "MarixuAna", "FUCKYOU", "tôhmcxfan",
+                "FjordFan", "TFYM0499", "bootsandcats", "REEEEEEEEEEEEEEEEEEEE"
+            ];
+            const at = [
+                "J", "X", "s", "A", "", "E", "", "", "E", "d", "W",
+                "E", "S", "CJ", "m", "MK", "BS", "c", "s", "AA", "s",
+                "", "T", "jia", "S", "C", "A", "G", "M", "FY", "t",
+                "F", "TFYM", "bac", "R"
+            ];
+            const disp = [
+                "JQKAndrei", "XANII", "saRy", "ASCIIKid154",
+                "__init__", "<eof>", ", (CommaGuy)",
+                "WebkitOfficial", "Ersciepog", "<div class=\"CONTAINER\"></div>",
+                "Webdriver", "EEEEEEEEE", "Spu7nix", "Comedy Jokes", "mafaka", "MustafaK",
+                "BLYAT_SUKA", "casey yams at 9 o\'clock", "showmefeetpictures",
+                "&&", "somevietguy", "__import__", "TeaTimeTom", "jqkandrei is *****",
+                "Slovakrants", "ContrastIsHue", "Aspectikinis", "GoldyLocks",
+                "MarixuAna", "FUCKYOU", "tôhmcxfan", "FjordFan", "TFYM0499",
+                "bootsandcats", "REEEEEEEEEEEEEEEEEEEE"
+            ];
+            const colors = [
+                "red", "orange", "yellow", "green",
+                "blue", "cyan", "indigo", "purple",
+                "pink", "magenta", "hotpink", "salmon",
+                "teal", "gainsboro", "bisque", "dodgerblue",
+                "chartreuse", "violet", "gold", "lime"
+            ];
+            const t = [
+                "WTF IM CRYING IM CRUYING FABAJWUSNSK",
+                "average yt shorts be like:",
+                "AHHHHHHHHH ITS COMING OUT",
+                "red larva scream", "RAAAAAAH",
+                "some stupid ***** dude be like",
+                "Touching grass", "eating chips",
+                "Me when:", "Average GD Youtube shorts:",
+                "look at his oc 😂✌️ @BLYAT_SUKA",
+                "MI BOMBO meme", "@somevietguy is *****",
+                "xin vinh biet cu @__import__",
+                "chartreuse on white = very low contrast",
+                "sigma boy challenge", "apelwinie",
+                "@EofWasTaken GETS GROUNDED FOR PUNISHING ME",
+                "Your ice cream = your action",
+                "chip", "@FUCKYOU wtf is going on here 😭✌️",
+                "mày đéo đăng ký kênh cho tao á",
+                "NOBODY GETS A LIKE FOR U @tôhmcxfan",
+                "STOP DILSIEK", "my mexican rapping",
+                "First Developer Salary Be Like: Feeling Like a God! 💀 #Shorts",
+                "<i>hello</i>", "sudo chmod -R 000 /", "arkey funk",
+                "FA", "This title is 100 characters long"
+            ];
+            var numLikes = [
+                85, 1426, 1003, 508, 513, 90, 3, 5,
+                96, 3815, 14, 1235, 700, 433, 2, 4503,
+                343, 1, 8903, 103278, 417, 56609, 0, 0, 84300, 43, 30, 12,
+                99378, 15660, 82894
+            ];
+            var numViews = [
+                3555, 108283, 570258, 60799, 41777, 4500, 130, 580,
+                3234, 898033, 9836, 616006, 1932, 233184, 100, 8007065, 41100, 98,
+                1217870, 89303160, 41880, 133157, 43, 10, 4191685, 3467, 1999, 798,
+                820014, 1003279, 992797
+            ];
+            var desc = [
+                "", "", "", "free to use", "free to use", "i edited ts with my feet",
+                ";)", "", "I JUST FELL FOR THIS GROTESQUE ST SFX FOR THE 5TH TIME!!!!!",
+                "", "@BLYAT_SUKA is *****", "free to use", "hahaha", ":(",
+                "this is ***** contrast", "", "apelwinie", "no credit to @EofWasTaken", "",
+                "", "", "toi chi dua thoi", "@tôhmcxfan sux", "STOP DISLIKE NOW!!!!!!",
+                "", "First Developer Salary Be Like: Feeling Like a God! 💀 #Shorts<br><br>Getting your first developer salary and feeling like a god... until reality hits and a $19,098 gaming monitor ruins your bank account! 💀 Watch what happens next. 👇",
+                "<i>hello</i>", "orank this with your friends", "WHAT IS ARKEY?????????????",
+                "", "This description is 5000 characters long"
+            ]
+            
+            // static variables
+            var handle = null;
+            var avatar = null;
+            var title = null;
+            var official = null;
+            var clicked = false;
+            var subavatar = null;
+            var viewed = false;
+            
+            function trunc(str) {
+                if (str.length > 30) {
+                    return str.substr(0, 29) + "..."
+                } else {
+                    return str
+                }
+            }
+            
+            function trackHandle() {
+                handle = handle || document.getElementById("handle");
+                return handle;
+            }
+            
+            var seed = Math.floor(Math.random() * usernames.length);
+            var random = Math.floor(Math.random() * colors.length);
+            var see = Math.floor(Math.random() * t.length);
+            var user = "@" + usernames[seed];
+            
+            function username() {
+                trackHandle().textContent = user;
+            }
+            
+            function getAvatar() {
+                avatar = avatar || document.getElementsByClassName("av")[0];
+                return avatar;
+            }
+            
+            function d() {
+                official ||= document.getElementById("display");
+                return official;
+            }
+            
+            function updateAvatar() {
+                // prevent low contrast
+                if ($(".av").css("background") == "indigo" || $(".av").css("background") == "purple") {
+                    $(".av").css("color", "white");
+                    $(".av").css("border-color", "white");
+                } else {
+                    $(".av").css("color", "black");
+                    $(".av").css("border-color", "black");
+                }
+                getAvatar().textContent = at[seed];
+                
+                // anon
+                if (user == "@__init__" || user == "@CommaGuy" || user == "@-webkit-" ||
+                    user == "@__import__") {
+                    $(".av").css("background", "lavender")
+                } else {
+                    $(".av").css("background", colors[random]);
+                }
+            }
+            
+            function Titles() {
+                title = title || document.getElementById("title");
+                return title;
+            }
+            
+            function getSubAvatar() {
+                subavatar = subavatar || document.getElementsByClassName("ava")[0];
+                return subavatar;
+            }
+            
+            function updateSubAvatar() {
+                // prevent low contrast
+                if ($(".ava").css("background") == "indigo" || $(".ava").css("background") == "purple") {
+                    $(".ava").css("color", "white");
+                    $(".ava").css("border-color", "white");
+                } else {
+                    $(".ava").css("color", "black");
+                    $(".ava").css("border-color", "black");
+                }
+                getSubAvatar().textContent = at[seed];
+                
+                // anon
+                if (user == "@__init__" || user == "@CommaGuy" || user == "@-webkit-" ||
+                    user == "@__import__") {
+                    $(".ava").css("background", "lavender")
+                } else {
+                    $(".ava").css("background", colors[random]);
+                }
+            }
+            
+            // sounds
+            const s = new Audio("https://www.myinstants.com/media/sounds/red-larva-scream.mp3");
+            async function sound() {
+                try {
+                    await s.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            s.play().catch(() => {});
+                        },
+                        {
+                            once: true
+                        }
+                    );
+                }
+            }
+            
+            const scream = new Audio("https://www.myinstants.com/media/sounds/raaaaaah.mp3");
+            async function rah() {
+                try {
+                    await scream.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            scream.play().catch(() => {});
+                        },
+                        {
+                            once: true
+                        }
+                    );
+                }
+            }
+            
+            const chicken = new Audio("https://www.myinstants.com/media/sounds/chicken-on-tree-screaming.mp3");
+            async function mewhen() {
+                try {
+                    await chicken.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            chicken.play().catch(() => {});
+                        },
+                        { once: true }
+                    )
+                }
+            }
+            
+            const ohnonono = new Audio("https://www.myinstants.com/media/sounds/oh-no-no-no-laugh.mp3");
+            async function laugh() {
+                try {
+                    await ohnonono.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            ohnonono.play().catch(() => {});
+                        },
+                        { once: true }
+                    )
+                }
+            }
+            
+            const b = new Audio("https://www.myinstants.com/media/sounds/mi-bombo.mp3");
+            async function mibombo() {
+                try {
+                    await b.play();
+                } catch(err) {
+                    document.addEventListener(
+                        "click",
+                        () => {
+                            b.play().catch(() => {});
+                        },
+                        { once: true }
+                    )
+                }
+            }
+            
+            // viet larping
+            const viet = new Audio("https://www.myinstants.com/media/sounds/thay-giao-ba-cuoi.mp3");
+            async function vn() {
+                try {
+                    await viet.play();
+                } catch(err) {
+                    document.addEventListener("click", () => {
+                        viet.play().catch(() => {});
+                    }, {once: true});
+                }
+            }
+            
+            const farewell = new Audio("https://www.myinstants.com/media/sounds/xin-vinh-biet-cu.mp3");
+            async function vnf() {
+                try {
+                    await farewell.play();
+                } catch(err) {
+                    document.addEventListener("click", () => {
+                        farewell.play().catch(() => {});
+                    }, {once: true});
+                }
+            }
+            
+            const funny = new Audio("https://www.myinstants.com/media/sounds/average-gd-yt-shorts-be-like.mp3");
+            async function AHHHHHHHHH() {
+                try {
+                    await funny.play();
+                } catch(err) {
+                    document.addEventListener("click", () => {
+                        funny.play().catch(() => {});
+                    }, {once: true});
+                }
+            }
+            
+            function updateDetails() {
+                Titles().textContent = trunc(t[see]);
+                document.getElementById("likes").textContent = c(numLikes[see]);
+                document.getElementById("views").textContent = c(numViews[see]);
+                document.getElementsByClassName("desc")[0].innerHTML = desc[see];
+                document.getElementById("part").textContent = t[see];
+                if (t[see] == "red larva scream") {
+                    sound();
+                }
+                if (t[see] == "RAAAAAAH") {
+                    rah();
+                }
+                if (t[see] == "Me when:") {
+                    mewhen();
+                }
+                if (t[see] == "look at his oc 😂✌️ @BLYAT_SUKA") {
+                    laugh();
+                }
+                if (t[see] == "MI BOMBO meme") {
+                    mibombo();
+                }
+                if (t[see] == "@somevietguy is *****") {
+                    vn();
+                }
+                if (t[see] == "xin vinh biet cu @__import__") {
+                    vnf();
+                }
+                if (t[see] == "average yt shorts be like:" || t[see] == "AHHHHHHHHH ITS COMING OUT" || t[see] == "Average GD Youtube shorts:" ||
+                    t[see] == "sigma boy challenge") {
+                    AHHHHHHHHH();
+                }
+            }
+            
+            function updd() {
+                if (d() != null) {
+                    d().textContent = disp[seed];
+                }
+            }
+            
+            function next() {
+                seed = Math.floor(Math.random() * usernames.length);
+                random = Math.floor(Math.random() * colors.length);
+                see = Math.floor(Math.random() * t.length);
+                user = "@" + usernames[seed];
+                updd();
+                updateDetails();
+                updateAvatar();
+                updateSubAvatar();
+                username();
+                $(".heart").css("color", "#3a3f5c");
+            }
+            
+            function change() {
+                if ($(".red").css("visibility") == "visible" && $(".green").css("visibility") == "visible" && $(".interact").css("visibility") == "visible") {
+                    if (!clicked) {
+                        $(".heart").css("color", "#ff3b6b");
+                        clicked = true;
+                        numLikes[see] += 1;
+                    } else {
+                        $(".heart").css("color", "#3a3f5c");
+                        clicked = false;
+                        numLikes[see] -= 1;
+                    }
+                }
+            }
+            
+            function c(n) {
+                function trunc(n) {
+                    return n
+                }
+                if (n < 1000) {
+                    return n
+                } else if (n < 1e6) {
+                    return trunc(n / 1000).toFixed(1) + "K"
+                } else if (n < 1e9) {
+                    return trunc(n / 1e6).toFixed(1) + "M"
+                } else if (n < 1e12) {
+                    return trunc(n / 1e9).toFixed(1) + "B"
+                }
+            }
+            
+            function vis() {
+                if ($(".viewsrcbtn").css("visibility") == "visible") {
+                    if (!viewed) {
+                        Titles().textContent = "";
+                        document.getElementsByClassName("av")[0].textContent = "";
+                        $(".viewsource").css("visibility", "visible");
+                        $("#tabs").css("visibility", "hidden");
+                        $(".interact").css("visibility", "hidden");
+                        $(".red").css("visibility", "hidden");
+                        $(".green").css("visibility", "hidden");
+                        viewed = true;
+                    }
+                }
+            }
+            
+            function del() {
+                $(".viewsource").css("visibility", "hidden");
+                $("#tabs").css("visibility", "visible");
+                $(".interact").css("visibility", "visible");
+                $(".red").css("visibility", "visible");
+                $(".green").css("visibility", "visible");
+                viewed = false;
+                updateDetails();
+                updateAvatar();
+            }
+            
+            updd();
+            updateDetails();
+            updateAvatar();
+            username();
+            updateSubAvatar();
+        </script>
+    </body>
+</html>
